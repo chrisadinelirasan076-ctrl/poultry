@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Poultry | Monitoring Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">🐔</div>
+        <div><strong>Smart Poultry</strong><span>MONITORING SYSTEM</span></div>
+      </div>
+
+      <div class="farm-switcher">
+        <div class="farm-icon">⌂</div>
+        <div><small>FARM LOCATION</small><strong>Demo Poultry Farm</strong></div>
+        <span class="chevron">⌄</span>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="navigation">
+        <a class="nav-item active" href="#"><span class="nav-icon">▦</span>Dashboard</a>
+        <a class="nav-item" href="#"><span class="nav-icon">◉</span>Live Monitoring <i class="live-dot"></i></a>
+        <a class="nav-item" href="#"><span class="nav-icon">♧</span>Chicken Records</a>
+        <a class="nav-item" href="#"><span class="nav-icon">⚖</span>Weight &amp; Height</a>
+        <a class="nav-item" href="#"><span class="nav-icon">✓</span>Harvest Readiness</a>
+      </nav>
+
+      <div class="nav-label second-label">MANAGEMENT</div>
+      <nav class="navigation">
+        <a class="nav-item" href="#"><span class="nav-icon">▥</span>Analytics &amp; Reports</a>
+        <a class="nav-item" href="#"><span class="nav-icon">⌁</span>Device Status</a>
+        <a class="nav-item" href="#"><span class="nav-icon">⚙</span>Settings</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">?</div>
+          <strong>Need assistance?</strong>
+          <p>View the system guide and learn how to monitor your poultry.</p>
+          <a href="#">View user guide <span>→</span></a>
+        </div>
+        <div class="profile">
+          <div class="avatar">AD</div>
+          <div><strong>Admin User</strong><span>Farm Administrator</span></div>
+          <span class="more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Dashboard</strong></div>
+        <div class="top-actions">
+          <div class="system-status"><i></i> System online</div>
+          <button class="icon-button" aria-label="Notifications">♧<b></b></button>
+          <div class="top-date">Tuesday, December 8, 2026</div>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">POULTRY OVERVIEW</p>
+          <h1>Good day, Admin <span>☀</span></h1>
+          <p class="subheading">Here's what's happening in your poultry house today.</p>
+        </div>
+        <div class="heading-actions">
+          <button class="button button-light">⇩ &nbsp; Export report</button>
+          <button class="button button-primary">＋ &nbsp; Add chicken record</button>
+        </div>
+      </section>
+
+      <section class="stat-grid">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon green">♧</span><span class="trend positive">↑ 4.8%</span></div>
+          <p>Total chicken population</p>
+          <div class="stat-value">1,248 <small>chickens</small></div>
+          <div class="stat-foot"><span class="mini-line green-line">▁▂▂▃▃▄▅▆▅▇</span><span>Compared to last week</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon blue">◉</span><span class="trend positive">Live feed</span></div>
+          <p>Currently detected</p>
+          <div class="stat-value">1,236 <small>chickens</small></div>
+          <div class="stat-foot"><span class="status-dot"></span><span>Camera detection preview</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon orange">⚖</span><span class="trend neutral">Average</span></div>
+          <p>Average harvest weight</p>
+          <div class="stat-value">1.82 <small>kg</small></div>
+          <div class="stat-foot"><span class="mini-line orange-line">▂▂▃▃▄▃▅▆▆▇</span><span>Target: 2.00 kg</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon purple">✓</span><span class="trend positive">On track</span></div>
+          <p>Ready for harvest</p>
+          <div class="stat-value">186 <small>chickens</small></div>
+          <div class="stat-foot"><span class="mini-line purple-line">▁▂▃▃▄▅▆▆▇▇</span><span>15% of population</span></div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel monitoring-panel">
+          <div class="panel-heading">
+            <div><h2>Live poultry monitoring</h2><p>Camera detection and tracking preview</p></div>
+            <span class="live-pill"><i></i> LIVE PREVIEW</span>
+          </div>
+          <div class="camera-view">
+            <div class="camera-top"><span>CAMERA 01 · POULTRY HOUSE</span><span>● REC</span></div>
+            <div class="camera-overlay">
+              <div class="detect-box box-one"><span>ID: 024</span></div>
+              <div class="detect-box box-two"><span>ID: 031</span></div>
+              <div class="detect-box box-three"><span>ID: 047</span></div>
+              <div class="detect-box box-four"><span>ID: 052</span></div>
+              <div class="camera-center"><span>📷</span><strong>Camera feed preview</strong><small>Sample monitoring view for prototype</small></div>
+            </div>
+            <div class="camera-bottom"><span>YOLOv8n detection</span><span>ByteTrack enabled</span><span>● Signal stable</span></div>
+          </div>
+          <div class="monitoring-footer">
+            <div><span class="legend green-legend"></span><strong>1,236</strong><small>Detected</small></div>
+            <div><span class="legend blue-legend"></span><strong>1,248</strong><small>Registered</small></div>
+            <div><span class="legend orange-legend"></span><strong>12</strong><small>Not detected</small></div>
+            <a href="#">Open live monitoring →</a>
+          </div>
+        </article>
+
+        <article class="panel readiness-panel">
+          <div class="panel-heading">
+            <div><h2>Harvest readiness</h2><p>Based on target weight and height</p></div>
+            <button class="more-button">•••</button>
+          </div>
+          <div class="readiness-chart">
+            <div class="donut"><div><strong>1,248</strong><span>Total birds</span></div></div>
+            <div class="chart-legend">
+              <div><span class="legend green-legend"></span><span>Ready for harvest</span><strong>186</strong></div>
+              <div><span class="legend gray-legend"></span><span>Not ready</span><strong>1,062</strong></div>
+            </div>
+          </div>
+          <div class="target-box">
+            <div class="target-icon">◎</div>
+            <div><strong>Harvest requirements</strong><span>Weight: 2.00 kg &nbsp;·&nbsp; Height: 28 cm</span></div>
+            <span class="target-edit">Edit</span>
+          </div>
+          <a class="panel-link" href="#">View harvest records <span>→</span></a>
+        </article>
+      </section>
+
+      <section class="content-grid lower-grid">
+        <article class="panel analytics-panel">
+          <div class="panel-heading">
+            <div><h2>Growth analytics</h2><p>Average chicken weight over time</p></div>
+            <select aria-label="Analytics period"><option>Last 7 days</option></select>
+          </div>
+          <div class="chart-summary"><strong>1.82 kg</strong><span class="trend positive">↑ 6.2%</span><small>Average recorded weight</small></div>
+          <div class="line-chart">
+            <div class="y-labels"><span>2.0</span><span>1.8</span><span>1.6</span><span>1.4</span><span>1.2</span></div>
+            <div class="chart-area">
+              <div class="gridline g1"></div><div class="gridline g2"></div><div class="gridline g3"></div><div class="gridline g4"></div><div class="gridline g5"></div>
+              <svg viewBox="0 0 650 170" preserveAspectRatio="none" aria-label="Illustrative weight trend line">
+                <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#68ad75" stop-opacity=".22"/><stop offset="100%" stop-color="#68ad75" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 132 C45 126 48 112 92 118 S150 105 185 108 S240 88 278 96 S330 79 370 84 S430 64 463 70 S520 47 555 55 S610 31 650 25 L650 170 L0 170 Z" fill="url(#areaFill)"/>
+                <path d="M0 132 C45 126 48 112 92 118 S150 105 185 108 S240 88 278 96 S330 79 370 84 S430 64 463 70 S520 47 555 55 S610 31 650 25" fill="none" stroke="#4d9a61" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="650" cy="25" r="5" fill="#fff" stroke="#4d9a61" stroke-width="3"/>
+              </svg>
+              <div class="x-labels"><span>Dec 02</span><span>Dec 03</span><span>Dec 04</span><span>Dec 05</span><span>Dec 06</span><span>Dec 07</span><span>Dec 08</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel device-panel">
+          <div class="panel-heading"><div><h2>Connected devices</h2><p>Hardware connection overview</p></div><button class="more-button">•••</button></div>
+          <div class="device-row"><div class="device-icon camera-icon">▣</div><div class="device-info"><strong>Raspberry Pi Camera</strong><span>Camera Module · House 01</span></div><span class="device-state"><i></i> Online</span></div>
+          <div class="device-row"><div class="device-icon pi-icon">▦</div><div class="device-info"><strong>Raspberry Pi 4</strong><span>Main processing unit</span></div><span class="device-state"><i></i> Online</span></div>
+          <div class="device-row"><div class="device-icon sensor-icon">⌁</div><div class="device-info"><strong>Load Cell Sensor</strong><span>Weight measurement unit</span></div><span class="device-state"><i></i> Online</span></div>
+          <div class="device-row"><div class="device-icon esp-icon">⌘</div><div class="device-info"><strong>ESP32 Board</strong><span>IoT communication</span></div><span class="device-state"><i></i> Online</span></div>
+          <div class="device-footer"><span><i></i> All devices connected</span><a href="#">Device details →</a></div>
+        </article>
+      </section>
+
+      <section class="panel records-panel">
+        <div class="panel-heading records-heading">
+          <div><h2>Recent chicken records</h2><p>Individual tracking and measurement information</p></div>
+          <a class="panel-link" href="#">View all records <span>→</span></a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>TRACKING ID</th><th>WEIGHT</th><th>HEIGHT</th><th>LAST DETECTED</th><th>HARVEST STATUS</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><span class="bird-avatar">🐔</span><strong>#CHK-024</strong></td><td>2.15 kg</td><td>29.4 cm</td><td>Today, 10:42 AM</td><td><span class="status ready">Ready for harvest</span></td><td class="row-more">•••</td></tr>
+              <tr><td><span class="bird-avatar">🐔</span><strong>#CHK-031</strong></td><td>1.92 kg</td><td>27.8 cm</td><td>Today, 10:41 AM</td><td><span class="status not-ready">Not ready</span></td><td class="row-more">•••</td></tr>
+              <tr><td><span class="bird-avatar">🐔</span><strong>#CHK-047</strong></td><td>2.08 kg</td><td>28.6 cm</td><td>Today, 10:39 AM</td><td><span class="status ready">Ready for harvest</span></td><td class="row-more">•••</td></tr>
+              <tr><td><span class="bird-avatar">🐔</span><strong>#CHK-052</strong></td><td>1.76 kg</td><td>26.9 cm</td><td>Today, 10:37 AM</td><td><span class="status not-ready">Not ready</span></td><td class="row-more">•••</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-note">Showing sample records for dashboard presentation <span>Prototype data · Not connected to live devices</span></div>
+      </section>
+
+      <footer class="footer"><span>© 2026 Smart Poultry Monitoring System</span><span>Powered by YOLOv8n · ByteTrack · Random Forest Regression</span></footer>
+    </main>
+  </div>
+</body>
+</html>
