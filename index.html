@@ -11,32 +11,45 @@
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand">
+    <aside class="sidebar" id="sidebar" aria-label="Primary Sidebar">
+      <button type="button" class="brand" id="brandHomeBtn" title="Return to Dashboard">
         <div class="brand-mark">🐔</div>
         <div><strong>Smart Poultry</strong><span>MONITORING SYSTEM</span></div>
-      </div>
+      </button>
 
-      <div class="farm-switcher">
-        <div class="farm-icon">⌂</div>
-        <div><small>FARM LOCATION</small><strong>Demo Poultry Farm</strong></div>
-        <span class="chevron">⌄</span>
+      <div class="farm-switcher-wrap">
+        <button type="button" class="farm-switcher" id="farmSwitcherBtn" aria-haspopup="true" aria-expanded="false" aria-controls="farmDropdown">
+          <div class="farm-icon">⌂</div>
+          <div class="farm-switcher-text">
+            <small>FARM LOCATION</small>
+            <strong id="activeFarmName">Demo Poultry Farm</strong>
+          </div>
+          <span class="chevron">⌄</span>
+        </button>
+
+        <div class="popover-menu farm-dropdown" id="farmDropdown" role="menu" aria-hidden="true">
+          <div class="popover-header">
+            <span>Select Farm / House</span>
+            <button type="button" class="text-btn" id="openAddFarmBtn">+ Add farm</button>
+          </div>
+          <div class="popover-scroll" id="farmList"></div>
+        </div>
       </div>
 
       <div class="nav-label">WORKSPACE</div>
-      <nav class="navigation">
-        <a class="nav-item active" href="#"><span class="nav-icon">▦</span>Dashboard</a>
-        <a class="nav-item" href="#"><span class="nav-icon">◉</span>Live Monitoring <i class="live-dot"></i></a>
-        <a class="nav-item" href="#"><span class="nav-icon">♧</span>Chicken Records</a>
-        <a class="nav-item" href="#"><span class="nav-icon">⚖</span>Weight &amp; Height</a>
-        <a class="nav-item" href="#"><span class="nav-icon">✓</span>Harvest Readiness</a>
+      <nav class="navigation" aria-label="Workspace Navigation">
+        <a class="nav-item active" href="#dashboard" data-view="dashboard" title="Dashboard"><span class="nav-icon">▦</span><span class="nav-text">Dashboard</span></a>
+        <a class="nav-item" href="#monitoring" data-view="monitoring" title="Live Monitoring"><span class="nav-icon">◉</span><span class="nav-text">Live Monitoring</span><i class="live-dot" id="sidebarLiveDot"></i></a>
+        <a class="nav-item" href="#records" data-view="records" title="Chicken Records"><span class="nav-icon">♧</span><span class="nav-text">Chicken Records</span></a>
+        <a class="nav-item" href="#measurements" data-view="measurements" title="Weight &amp; Height"><span class="nav-icon">⚖</span><span class="nav-text">Weight &amp; Height</span></a>
+        <a class="nav-item" href="#harvest" data-view="harvest" title="Harvest Readiness"><span class="nav-icon">✓</span><span class="nav-text">Harvest Readiness</span></a>
       </nav>
 
       <div class="nav-label second-label">MANAGEMENT</div>
-      <nav class="navigation">
-        <a class="nav-item" href="#"><span class="nav-icon">▥</span>Analytics &amp; Reports</a>
-        <a class="nav-item" href="#"><span class="nav-icon">⌁</span>Device Status</a>
-        <a class="nav-item" href="#"><span class="nav-icon">⚙</span>Settings</a>
+      <nav class="navigation" aria-label="Management Navigation">
+        <a class="nav-item" href="#analytics" data-view="analytics" title="Analytics &amp; Reports"><span class="nav-icon">▥</span><span class="nav-text">Analytics &amp; Reports</span></a>
+        <a class="nav-item" href="#devices" data-view="devices" title="Device Status"><span class="nav-icon">⌁</span><span class="nav-text">Device Status</span></a>
+        <a class="nav-item" href="#settings" data-view="settings" title="Settings"><span class="nav-icon">⚙</span><span class="nav-text">Settings</span></a>
       </nav>
 
       <div class="sidebar-bottom">
@@ -44,164 +57,972 @@
           <div class="help-icon">?</div>
           <strong>Need assistance?</strong>
           <p>View the system guide and learn how to monitor your poultry.</p>
-          <a href="#">View user guide <span>→</span></a>
+          <button type="button" class="link-btn" id="openGuideBtn">View user guide <span>→</span></button>
         </div>
-        <div class="profile">
-          <div class="avatar">AD</div>
-          <div><strong>Admin User</strong><span>Farm Administrator</span></div>
+        <button type="button" class="profile" id="profileBtn" title="Edit Admin Profile">
+          <div class="avatar" id="sidebarAvatar">AD</div>
+          <div class="profile-meta">
+            <strong id="sidebarAdminName">Admin User</strong>
+            <span id="sidebarAdminRole">Farm Administrator</span>
+          </div>
           <span class="more">•••</span>
-        </div>
+        </button>
       </div>
     </aside>
 
-    <main class="main-content">
+    <main class="main-content" id="mainContent">
       <header class="topbar">
-        <div class="breadcrumb">Workspace <span>/</span> <strong>Dashboard</strong></div>
+        <div class="topbar-left">
+          <button type="button" class="icon-button mobile-nav-btn" id="mobileNavBtn" aria-label="Toggle sidebar">☰</button>
+          <div class="breadcrumb" id="breadcrumb">
+            <button type="button" class="breadcrumb-home" id="breadcrumbHomeBtn">Workspace</button>
+            <span>/</span>
+            <strong id="breadcrumbCurrent">Dashboard</strong>
+          </div>
+        </div>
         <div class="top-actions">
-          <div class="system-status"><i></i> System online</div>
-          <button class="icon-button" aria-label="Notifications">♧<b></b></button>
-          <div class="top-date">Tuesday, December 8, 2026</div>
+          <button type="button" class="system-status" id="systemStatusBtn" title="View device connectivity">
+            <i id="systemStatusDot"></i> <span id="systemStatusText">System online</span>
+          </button>
+          <div class="notif-wrap">
+            <button type="button" class="icon-button" id="notificationBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+              🔔<b id="notifBadge" hidden></b>
+            </button>
+            <div class="popover-menu notif-dropdown" id="notifDropdown" aria-hidden="true">
+              <div class="popover-header">
+                <span>Notifications &amp; Alerts</span>
+                <div class="popover-header-actions">
+                  <button type="button" class="text-btn" id="addAlertBtn">+ Alert</button>
+                  <button type="button" class="text-btn" id="markAllReadBtn">Mark read</button>
+                  <button type="button" class="text-btn danger" id="clearNotifsBtn">Clear</button>
+                </div>
+              </div>
+              <div class="popover-scroll notif-list" id="notifList"></div>
+            </div>
+          </div>
+          <div class="top-date" id="topDate">Tuesday, December 8, 2026</div>
         </div>
       </header>
 
       <section class="page-heading">
         <div>
-          <p class="eyebrow">POULTRY OVERVIEW</p>
-          <h1>Good day, Admin <span>☀</span></h1>
-          <p class="subheading">Here's what's happening in your poultry house today.</p>
+          <p class="eyebrow" id="pageEyebrow">POULTRY OVERVIEW</p>
+          <h1 id="pageTitle">Good day, Admin <span>☀</span></h1>
+          <p class="subheading" id="pageSubheading">Here's what's happening in your poultry house today.</p>
         </div>
-        <div class="heading-actions">
-          <button class="button button-light">⇩ &nbsp; Export report</button>
-          <button class="button button-primary">＋ &nbsp; Add chicken record</button>
+        <div class="heading-actions" id="headingActions">
+          <button type="button" class="button button-light" id="exportBtn">⇩ &nbsp; Export report</button>
+          <button type="button" class="button button-primary" id="addRecordBtn">＋ &nbsp; Add chicken record</button>
         </div>
       </section>
 
-      <section class="stat-grid">
-        <article class="stat-card">
-          <div class="stat-top"><span class="stat-icon green">♧</span><span class="trend positive">↑ 4.8%</span></div>
-          <p>Total chicken population</p>
-          <div class="stat-value">1,248 <small>chickens</small></div>
-          <div class="stat-foot"><span class="mini-line green-line">▁▂▂▃▃▄▅▆▅▇</span><span>Compared to last week</span></div>
-        </article>
-        <article class="stat-card">
-          <div class="stat-top"><span class="stat-icon blue">◉</span><span class="trend positive">Live feed</span></div>
-          <p>Currently detected</p>
-          <div class="stat-value">1,236 <small>chickens</small></div>
-          <div class="stat-foot"><span class="status-dot"></span><span>Camera detection preview</span></div>
-        </article>
-        <article class="stat-card">
-          <div class="stat-top"><span class="stat-icon orange">⚖</span><span class="trend neutral">Average</span></div>
-          <p>Average harvest weight</p>
-          <div class="stat-value">1.82 <small>kg</small></div>
-          <div class="stat-foot"><span class="mini-line orange-line">▂▂▃▃▄▃▅▆▆▇</span><span>Target: 2.00 kg</span></div>
-        </article>
-        <article class="stat-card">
-          <div class="stat-top"><span class="stat-icon purple">✓</span><span class="trend positive">On track</span></div>
-          <p>Ready for harvest</p>
-          <div class="stat-value">186 <small>chickens</small></div>
-          <div class="stat-foot"><span class="mini-line purple-line">▁▂▃▃▄▅▆▆▇▇</span><span>15% of population</span></div>
-        </article>
-      </section>
+      <!-- VIEW: DASHBOARD -->
+      <div class="view-section active" id="view-dashboard">
+        <section class="stat-grid" id="dashboardStatGrid">
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon green">♧</span><span class="trend positive" id="statPopTrend">Active flock</span></div>
+            <p>Total chicken population</p>
+            <div class="stat-value"><span id="statTotalPop">0</span> <small>chickens</small></div>
+            <div class="stat-foot"><span class="mini-line green-line">▁▂▂▃▃▄▅▆▅▇</span><span id="statPopFoot">Registered in active farm</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon blue">◉</span><span class="trend positive" id="statDetectedTrend">Live feed</span></div>
+            <p>Currently detected</p>
+            <div class="stat-value"><span id="statDetected">0</span> <small>chickens</small></div>
+            <div class="stat-foot"><span class="status-dot" id="statDetectedDot"></span><span id="statDetectedFoot">Camera detection preview</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon orange">⚖</span><span class="trend neutral" id="statWeightTrend">Average</span></div>
+            <p>Average harvest weight</p>
+            <div class="stat-value"><span id="statAvgWeight">0.00</span> <small>kg</small></div>
+            <div class="stat-foot"><span class="mini-line orange-line">▂▂▃▃▄▃▅▆▆▇</span><span id="statTargetFoot">Target: 2.00 kg</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon purple">✓</span><span class="trend positive" id="statReadyTrend">On track</span></div>
+            <p>Ready for harvest</p>
+            <div class="stat-value"><span id="statReadyCount">0</span> <small>chickens</small></div>
+            <div class="stat-foot"><span class="mini-line purple-line">▁▂▃▃▄▅▆▆▇▇</span><span id="statReadyPctFoot">0% of population</span></div>
+          </article>
+        </section>
 
-      <section class="content-grid">
-        <article class="panel monitoring-panel">
-          <div class="panel-heading">
-            <div><h2>Live poultry monitoring</h2><p>Camera detection and tracking preview</p></div>
-            <span class="live-pill"><i></i> LIVE PREVIEW</span>
-          </div>
-          <div class="camera-view">
-            <div class="camera-top"><span>CAMERA 01 · POULTRY HOUSE</span><span>● REC</span></div>
-            <div class="camera-overlay">
-              <div class="detect-box box-one"><span>ID: 024</span></div>
-              <div class="detect-box box-two"><span>ID: 031</span></div>
-              <div class="detect-box box-three"><span>ID: 047</span></div>
-              <div class="detect-box box-four"><span>ID: 052</span></div>
-              <div class="camera-center"><span>📷</span><strong>Camera feed preview</strong><small>Sample monitoring view for prototype</small></div>
+        <section class="content-grid">
+          <article class="panel monitoring-panel">
+            <div class="panel-heading">
+              <div><h2>Live poultry monitoring</h2><p>Click any bounding box to inspect or edit chicken record</p></div>
+              <div class="panel-heading-actions">
+                <button type="button" class="button button-xs button-light" id="dashScanBtn" title="Simulate fresh detection frame">⟳ Scan</button>
+                <button type="button" class="live-pill" id="dashLiveToggleBtn" title="Toggle live camera simulation"><i></i> <span id="dashLivePillText">LIVE PREVIEW</span></button>
+              </div>
             </div>
-            <div class="camera-bottom"><span>YOLOv8n detection</span><span>ByteTrack enabled</span><span>● Signal stable</span></div>
-          </div>
-          <div class="monitoring-footer">
-            <div><span class="legend green-legend"></span><strong>1,236</strong><small>Detected</small></div>
-            <div><span class="legend blue-legend"></span><strong>1,248</strong><small>Registered</small></div>
-            <div><span class="legend orange-legend"></span><strong>12</strong><small>Not detected</small></div>
-            <a href="#">Open live monitoring →</a>
-          </div>
-        </article>
+            <div class="camera-view" id="dashCameraView">
+              <div class="camera-top">
+                <span id="dashCameraLabel">CAMERA 01 · DEMO POULTRY FARM</span>
+                <span id="dashRecLabel">● REC</span>
+              </div>
+              <div class="camera-overlay" id="dashCameraOverlay">
+                <div class="camera-center">
+                  <span>📷</span>
+                  <strong>Camera feed preview</strong>
+                  <small id="dashCameraMeta">YOLOv8n · Click a tracked ID box to inspect</small>
+                </div>
+                <div class="detect-boxes-layer" id="dashDetectBoxes"></div>
+              </div>
+              <div class="camera-bottom">
+                <span>YOLOv8n detection</span>
+                <span>ByteTrack enabled</span>
+                <span id="dashSignalState">● Signal stable</span>
+              </div>
+            </div>
+            <div class="monitoring-footer">
+              <div><span class="legend green-legend"></span><strong id="monDetectedCount">0</strong><small>Detected</small></div>
+              <div><span class="legend blue-legend"></span><strong id="monRegisteredCount">0</strong><small>Registered</small></div>
+              <div><span class="legend orange-legend"></span><strong id="monMissingCount">0</strong><small>Not detected</small></div>
+              <button type="button" class="panel-link-btn" data-nav="monitoring">Open live monitoring →</button>
+            </div>
+          </article>
 
-        <article class="panel readiness-panel">
-          <div class="panel-heading">
-            <div><h2>Harvest readiness</h2><p>Based on target weight and height</p></div>
-            <button class="more-button">•••</button>
-          </div>
-          <div class="readiness-chart">
-            <div class="donut"><div><strong>1,248</strong><span>Total birds</span></div></div>
-            <div class="chart-legend">
-              <div><span class="legend green-legend"></span><span>Ready for harvest</span><strong>186</strong></div>
-              <div><span class="legend gray-legend"></span><span>Not ready</span><strong>1,062</strong></div>
+          <article class="panel readiness-panel">
+            <div class="panel-heading">
+              <div><h2>Harvest readiness</h2><p>Based on target weight and height</p></div>
+              <div class="menu-anchor">
+                <button type="button" class="more-button" data-menu="readinessMenu" aria-label="Harvest readiness options">•••</button>
+                <div class="popover-menu context-menu" id="readinessMenu" aria-hidden="true">
+                  <button type="button" class="menu-item" id="menuEditTarget">Edit target requirements</button>
+                  <button type="button" class="menu-item" id="menuRecalcReady">Recalculate statuses</button>
+                  <button type="button" class="menu-item" id="menuExportReady">Export ready-to-harvest CSV</button>
+                  <button type="button" class="menu-item" data-nav="harvest">Open harvest readiness</button>
+                </div>
+              </div>
+            </div>
+            <div class="readiness-chart">
+              <div class="donut" id="readinessDonut">
+                <div><strong id="donutTotalBirds">0</strong><span>Active birds</span></div>
+              </div>
+              <div class="chart-legend">
+                <div><span class="legend green-legend"></span><span>Ready for harvest</span><strong id="legendReadyCount">0</strong></div>
+                <div><span class="legend gray-legend"></span><span>Not ready</span><strong id="legendNotReadyCount">0</strong></div>
+                <div><span class="legend blue-legend"></span><span>Harvested</span><strong id="legendHarvestedCount">0</strong></div>
+              </div>
+            </div>
+            <div class="target-box">
+              <div class="target-icon">◎</div>
+              <div>
+                <strong>Harvest requirements</strong>
+                <span id="targetSummaryText">Weight: 2.00 kg &nbsp;·&nbsp; Height: 28.0 cm</span>
+              </div>
+              <button type="button" class="target-edit" id="editTargetBtn">Edit</button>
+            </div>
+            <button type="button" class="panel-link panel-link-btn block-link" data-nav="harvest">View harvest records <span>→</span></button>
+          </article>
+        </section>
+
+        <section class="content-grid lower-grid">
+          <article class="panel analytics-panel">
+            <div class="panel-heading">
+              <div><h2>Growth analytics</h2><p>Average chicken weight over time</p></div>
+              <select id="periodSelect" aria-label="Analytics period">
+                <option value="7">Last 7 days</option>
+                <option value="14">Last 14 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="all">All recorded</option>
+              </select>
+            </div>
+            <div class="chart-summary">
+              <strong id="dashChartAvg">0.00 kg</strong>
+              <span class="trend positive" id="dashChartTrend">↑ 0.0%</span>
+              <small id="dashChartNote">Average recorded weight · last 7 days</small>
+            </div>
+            <div class="line-chart" id="dashLineChart">
+              <div class="y-labels" id="dashYLabels"><span>2.2</span><span>1.9</span><span>1.6</span><span>1.3</span><span>1.0</span></div>
+              <div class="chart-area" id="dashChartArea">
+                <div class="gridline g1"></div><div class="gridline g2"></div><div class="gridline g3"></div><div class="gridline g4"></div><div class="gridline g5"></div>
+                <svg id="dashChartSvg" viewBox="0 0 650 170" preserveAspectRatio="none" aria-label="Weight growth trend line"></svg>
+                <div class="chart-tooltip" id="dashChartTooltip" hidden></div>
+                <div class="x-labels" id="dashXLabels"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel device-panel">
+            <div class="panel-heading">
+              <div><h2>Connected devices</h2><p>Click a device to manage or toggle state</p></div>
+              <div class="menu-anchor">
+                <button type="button" class="more-button" data-menu="devicesMenu" aria-label="Connected device options">•••</button>
+                <div class="popover-menu context-menu" id="devicesMenu" aria-hidden="true">
+                  <button type="button" class="menu-item" id="menuAddDevice">+ Add new device</button>
+                  <button type="button" class="menu-item" id="menuPingDevices">Ping all devices</button>
+                  <button type="button" class="menu-item" data-nav="devices">Manage all devices</button>
+                </div>
+              </div>
+            </div>
+            <div class="device-list-scroll" id="dashDeviceList"></div>
+            <div class="device-footer">
+              <span id="dashDeviceSummary"><i></i> All devices connected</span>
+              <button type="button" class="panel-link-btn" data-nav="devices">Device details →</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel records-panel">
+          <div class="panel-heading records-heading">
+            <div><h2>Recent chicken records</h2><p>Individual tracking, measurement, and CRUD actions</p></div>
+            <div class="records-toolbar-inline">
+              <input type="search" class="input-compact" id="dashSearchInput" placeholder="Search ID, breed, notes..." aria-label="Search recent records">
+              <select class="select-compact" id="dashStatusFilter" aria-label="Filter recent records">
+                <option value="all">All statuses</option>
+                <option value="ready">Ready for harvest</option>
+                <option value="not-ready">Not ready</option>
+                <option value="harvested">Harvested</option>
+              </select>
+              <button type="button" class="panel-link-btn" data-nav="records">View all records →</button>
             </div>
           </div>
-          <div class="target-box">
-            <div class="target-icon">◎</div>
-            <div><strong>Harvest requirements</strong><span>Weight: 2.00 kg &nbsp;·&nbsp; Height: 28 cm</span></div>
-            <span class="target-edit">Edit</span>
+          <div class="table-wrap table-scroll-dash">
+            <table>
+              <thead>
+                <tr>
+                  <th>TRACKING ID</th>
+                  <th>BREED / AGE</th>
+                  <th>WEIGHT</th>
+                  <th>HEIGHT</th>
+                  <th>LAST DETECTED</th>
+                  <th>HARVEST STATUS</th>
+                  <th class="col-actions">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="dashRecordsBody"></tbody>
+            </table>
           </div>
-          <a class="panel-link" href="#">View harvest records <span>→</span></a>
-        </article>
-      </section>
+          <div class="table-note">
+            <span id="dashTableCountNote">Showing 0 records</span>
+            <span>Scroll table vertically/horizontally · Data saved locally in browser</span>
+          </div>
+        </section>
+      </div>
 
-      <section class="content-grid lower-grid">
-        <article class="panel analytics-panel">
-          <div class="panel-heading">
-            <div><h2>Growth analytics</h2><p>Average chicken weight over time</p></div>
-            <select aria-label="Analytics period"><option>Last 7 days</option></select>
+      <!-- VIEW: LIVE MONITORING -->
+      <div class="view-section" id="view-monitoring">
+        <section class="content-grid">
+          <article class="panel monitoring-panel">
+            <div class="panel-heading">
+              <div><h2>Live Camera &amp; AI Detection</h2><p>Interactive camera stream simulation with bounding box inspection</p></div>
+              <div class="panel-heading-actions">
+                <select class="select-compact" id="cameraSelect" aria-label="Select camera">
+                  <option value="CAM-01">Camera 01 · Main Pen</option>
+                  <option value="CAM-02">Camera 02 · Feeder Zone</option>
+                  <option value="CAM-03">Camera 03 · Scale Station</option>
+                </select>
+                <button type="button" class="button button-xs button-light" id="toggleBoxesBtn">Hide Boxes</button>
+                <button type="button" class="button button-xs button-light" id="captureSnapshotBtn">📸 Snapshot</button>
+                <button type="button" class="live-pill" id="liveStreamToggleBtn"><i></i> <span id="liveStreamText">STREAMING</span></button>
+              </div>
+            </div>
+            <div class="camera-view camera-view-large" id="liveCameraView">
+              <div class="camera-top">
+                <span id="liveCameraTitle">CAM-01 · DEMO POULTRY FARM</span>
+                <span id="liveCameraFps">● LIVE · 24 FPS · YOLOv8n</span>
+              </div>
+              <div class="camera-overlay camera-overlay-large">
+                <div class="camera-center">
+                  <span>📷</span>
+                  <strong>Active AI Tracking Canvas</strong>
+                  <small id="liveCameraInfo">Click any green bounding box to view or edit chicken details</small>
+                </div>
+                <div class="detect-boxes-layer" id="liveDetectBoxes"></div>
+              </div>
+              <div class="camera-bottom">
+                <span id="liveConfidenceBadge">Min Confidence: 75%</span>
+                <span id="liveDetectedCounter">0 birds tracked in frame</span>
+                <span id="liveLastScanTime">Updated just now</span>
+              </div>
+            </div>
+            <div class="monitoring-controls-bar">
+              <label class="inline-range">
+                <span>AI Confidence Threshold: <strong id="confidenceValLabel">75%</strong></span>
+                <input type="range" id="confidenceRange" min="50" max="98" value="75">
+              </label>
+              <div class="monitoring-btn-group">
+                <button type="button" class="button button-light" id="runScanNowBtn">⟳ Run Detection Scan</button>
+                <button type="button" class="button button-primary" id="addDetectedBirdBtn">＋ Detect &amp; Register Bird</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div><h2>Live Detection Log</h2><p>Recent camera &amp; load-cell tracking events</p></div>
+              <button type="button" class="button button-xs button-light" id="clearFeedLogBtn">Clear log</button>
+            </div>
+            <div class="feed-log-list" id="liveFeedLog"></div>
+          </article>
+        </section>
+
+        <section class="panel records-panel">
+          <div class="panel-heading records-heading">
+            <div><h2>Currently Visible / Undetected Birds</h2><p>Toggle camera detection visibility or inspect records</p></div>
           </div>
-          <div class="chart-summary"><strong>1.82 kg</strong><span class="trend positive">↑ 6.2%</span><small>Average recorded weight</small></div>
-          <div class="line-chart">
-            <div class="y-labels"><span>2.0</span><span>1.8</span><span>1.6</span><span>1.4</span><span>1.2</span></div>
-            <div class="chart-area">
+          <div class="table-wrap table-scroll-tall">
+            <table>
+              <thead>
+                <tr>
+                  <th>TRACKING ID</th>
+                  <th>CAMERA STATUS</th>
+                  <th>CONFIDENCE</th>
+                  <th>WEIGHT</th>
+                  <th>HEIGHT</th>
+                  <th>LAST DETECTED</th>
+                  <th class="col-actions">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="monitoringTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW: CHICKEN RECORDS (FULL CRUD) -->
+      <div class="view-section" id="view-records">
+        <section class="panel">
+          <div class="records-toolbar">
+            <div class="toolbar-filters">
+              <input type="search" class="input-field" id="recordsSearchInput" placeholder="Search by Tracking ID, breed, or notes..." aria-label="Search chicken records">
+              <select class="select-field" id="recordsStatusFilter" aria-label="Filter by harvest status">
+                <option value="all">All Statuses</option>
+                <option value="ready">Ready for harvest</option>
+                <option value="not-ready">Not ready</option>
+                <option value="harvested">Harvested</option>
+              </select>
+              <select class="select-field" id="recordsDetectFilter" aria-label="Filter by camera detection">
+                <option value="all">All Detection</option>
+                <option value="detected">Detected</option>
+                <option value="undetected">Not detected</option>
+              </select>
+              <select class="select-field" id="recordsSortSelect" aria-label="Sort records">
+                <option value="updated-desc">Sort: Recently updated</option>
+                <option value="id-asc">Sort: Tracking ID (A-Z)</option>
+                <option value="weight-desc">Sort: Weight (High-Low)</option>
+                <option value="weight-asc">Sort: Weight (Low-High)</option>
+                <option value="height-desc">Sort: Height (High-Low)</option>
+              </select>
+            </div>
+            <div class="toolbar-bulk" id="bulkActionsBar">
+              <span class="bulk-count" id="selectedCountBadge">0 selected</span>
+              <button type="button" class="button button-xs button-light" id="bulkMarkHarvestedBtn" disabled>✓ Mark Harvested</button>
+              <button type="button" class="button button-xs button-light" id="bulkExportBtn" disabled>⇩ Export Selected</button>
+              <button type="button" class="button button-xs button-danger" id="bulkDeleteBtn" disabled>🗑 Delete Selected</button>
+            </div>
+          </div>
+
+          <div class="table-wrap table-scroll-tall">
+            <table>
+              <thead>
+                <tr>
+                  <th class="col-check"><input type="checkbox" id="selectAllRecords" aria-label="Select all records"></th>
+                  <th>TRACKING ID</th>
+                  <th>BREED</th>
+                  <th>AGE</th>
+                  <th>WEIGHT</th>
+                  <th>HEIGHT</th>
+                  <th>DETECTION</th>
+                  <th>HEALTH</th>
+                  <th>HARVEST STATUS</th>
+                  <th>LAST DETECTED</th>
+                  <th class="col-actions">CRUD ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="fullRecordsBody"></tbody>
+            </table>
+          </div>
+          <div class="table-note">
+            <span id="fullTableCountNote">Showing 0 records</span>
+            <span>Scroll vertically/horizontally to inspect all fields</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW: WEIGHT & HEIGHT MEASUREMENTS (FULL CRUD) -->
+      <div class="view-section" id="view-measurements">
+        <section class="stat-grid stats-three">
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon orange">⚖</span><span class="trend neutral">Mean</span></div>
+            <p>Average weight (active)</p>
+            <div class="stat-value"><span id="measAvgWeight">0.00</span> <small>kg</small></div>
+            <div class="stat-foot"><span id="measTargetWeightText">Target: 2.00 kg</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon green">↕</span><span class="trend positive">Mean</span></div>
+            <p>Average height (active)</p>
+            <div class="stat-value"><span id="measAvgHeight">0.0</span> <small>cm</small></div>
+            <div class="stat-foot"><span id="measTargetHeightText">Target: 28.0 cm</span></div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span class="stat-icon blue">▤</span><span class="trend positive">History</span></div>
+            <p>Total measurement logs</p>
+            <div class="stat-value"><span id="measTotalLogs">0</span> <small>entries</small></div>
+            <div class="stat-foot"><span>Load Cell + Camera measurements</span></div>
+          </article>
+        </section>
+
+        <section class="panel records-panel">
+          <div class="panel-heading records-heading">
+            <div><h2>Weight &amp; Height Measurement Logs</h2><p>Create, edit, or delete individual scale and vision readings</p></div>
+            <div class="records-toolbar-inline">
+              <input type="search" class="input-compact" id="measSearchInput" placeholder="Filter by Tracking ID or source...">
+              <button type="button" class="button button-primary" id="addMeasurementBtn">＋ Log Measurement</button>
+            </div>
+          </div>
+          <div class="table-wrap table-scroll-tall">
+            <table>
+              <thead>
+                <tr>
+                  <th>MEASURED AT</th>
+                  <th>TRACKING ID</th>
+                  <th>WEIGHT (kg)</th>
+                  <th>HEIGHT (cm)</th>
+                  <th>SOURCE</th>
+                  <th>NOTES</th>
+                  <th class="col-actions">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="measurementsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- VIEW: HARVEST READINESS (FULL CRUD) -->
+      <div class="view-section" id="view-harvest">
+        <section class="content-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <div><h2>Ready for Harvest Queue</h2><p>Chickens meeting or exceeding target weight &amp; height</p></div>
+              <div class="panel-heading-actions">
+                <button type="button" class="button button-light" id="harvestEditTargetBtn">⚙ Edit Targets</button>
+                <button type="button" class="button button-primary" id="createHarvestBatchBtn">✓ Record Harvest Batch</button>
+              </div>
+            </div>
+            <div class="target-banner" id="harvestTargetBanner"></div>
+            <div class="table-wrap table-scroll-medium">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="col-check"><input type="checkbox" id="selectAllReady" aria-label="Select all ready chickens"></th>
+                    <th>TRACKING ID</th>
+                    <th>WEIGHT</th>
+                    <th>HEIGHT</th>
+                    <th>SURPLUS</th>
+                    <th class="col-actions">ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="harvestReadyBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div><h2>Harvest Batches History</h2><p>Completed harvest batches (Edit or Delete batches)</p></div>
+              <button type="button" class="button button-xs button-light" id="exportHarvestBatchesBtn">⇩ Export Batches</button>
+            </div>
+            <div class="table-wrap table-scroll-medium">
+              <table>
+                <thead>
+                  <tr>
+                    <th>BATCH CODE</th>
+                    <th>DATE</th>
+                    <th>BIRDS</th>
+                    <th>TOTAL KG</th>
+                    <th>BUYER / NOTES</th>
+                    <th class="col-actions">ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="harvestBatchesBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- VIEW: ANALYTICS & REPORTS (FULL CRUD FOR REPORTS) -->
+      <div class="view-section" id="view-analytics">
+        <section class="panel">
+          <div class="panel-heading">
+            <div><h2>Detailed Growth &amp; Flock Analytics</h2><p>Interactive time-series analysis from stored measurement logs</p></div>
+            <div class="panel-heading-actions">
+              <select class="select-compact" id="analyticsMetricSelect" aria-label="Analytics metric">
+                <option value="weight">Average Weight (kg)</option>
+                <option value="height">Average Height (cm)</option>
+              </select>
+              <select class="select-compact" id="analyticsPeriodSelect" aria-label="Analytics timeframe">
+                <option value="7">Last 7 days</option>
+                <option value="14">Last 14 days</option>
+                <option value="30">Last 30 days</option>
+                <option value="all">All recorded</option>
+              </select>
+              <button type="button" class="button button-primary" id="saveReportBtn">＋ Save Report Snapshot</button>
+            </div>
+          </div>
+          <div class="chart-summary">
+            <strong id="analyticsAvgVal">0.00 kg</strong>
+            <span class="trend positive" id="analyticsTrendVal">↑ 0.0%</span>
+            <small id="analyticsSummaryNote">Based on measurement logs</small>
+          </div>
+          <div class="line-chart line-chart-tall">
+            <div class="y-labels" id="analyticsYLabels"></div>
+            <div class="chart-area" id="analyticsChartArea">
               <div class="gridline g1"></div><div class="gridline g2"></div><div class="gridline g3"></div><div class="gridline g4"></div><div class="gridline g5"></div>
-              <svg viewBox="0 0 650 170" preserveAspectRatio="none" aria-label="Illustrative weight trend line">
-                <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#68ad75" stop-opacity=".22"/><stop offset="100%" stop-color="#68ad75" stop-opacity="0"/></linearGradient></defs>
-                <path d="M0 132 C45 126 48 112 92 118 S150 105 185 108 S240 88 278 96 S330 79 370 84 S430 64 463 70 S520 47 555 55 S610 31 650 25 L650 170 L0 170 Z" fill="url(#areaFill)"/>
-                <path d="M0 132 C45 126 48 112 92 118 S150 105 185 108 S240 88 278 96 S330 79 370 84 S430 64 463 70 S520 47 555 55 S610 31 650 25" fill="none" stroke="#4d9a61" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="650" cy="25" r="5" fill="#fff" stroke="#4d9a61" stroke-width="3"/>
-              </svg>
-              <div class="x-labels"><span>Dec 02</span><span>Dec 03</span><span>Dec 04</span><span>Dec 05</span><span>Dec 06</span><span>Dec 07</span><span>Dec 08</span></div>
+              <svg id="analyticsChartSvg" viewBox="0 0 650 170" preserveAspectRatio="none" aria-label="Detailed analytics chart"></svg>
+              <div class="chart-tooltip" id="analyticsChartTooltip" hidden></div>
+              <div class="x-labels" id="analyticsXLabels"></div>
             </div>
           </div>
-        </article>
+        </section>
 
-        <article class="panel device-panel">
-          <div class="panel-heading"><div><h2>Connected devices</h2><p>Hardware connection overview</p></div><button class="more-button">•••</button></div>
-          <div class="device-row"><div class="device-icon camera-icon">▣</div><div class="device-info"><strong>Raspberry Pi Camera</strong><span>Camera Module · House 01</span></div><span class="device-state"><i></i> Online</span></div>
-          <div class="device-row"><div class="device-icon pi-icon">▦</div><div class="device-info"><strong>Raspberry Pi 4</strong><span>Main processing unit</span></div><span class="device-state"><i></i> Online</span></div>
-          <div class="device-row"><div class="device-icon sensor-icon">⌁</div><div class="device-info"><strong>Load Cell Sensor</strong><span>Weight measurement unit</span></div><span class="device-state"><i></i> Online</span></div>
-          <div class="device-row"><div class="device-icon esp-icon">⌘</div><div class="device-info"><strong>ESP32 Board</strong><span>IoT communication</span></div><span class="device-state"><i></i> Online</span></div>
-          <div class="device-footer"><span><i></i> All devices connected</span><a href="#">Device details →</a></div>
-        </article>
-      </section>
+        <section class="panel records-panel">
+          <div class="panel-heading records-heading">
+            <div><h2>Saved Reports &amp; Snapshots</h2><p>Create, edit notes, export, or delete saved analytical snapshots</p></div>
+            <button type="button" class="button button-light" id="exportJsonReportBtn">⇩ Export Full JSON Report</button>
+          </div>
+          <div class="table-wrap table-scroll-medium">
+            <table>
+              <thead>
+                <tr>
+                  <th>REPORT TITLE</th>
+                  <th>PERIOD</th>
+                  <th>TOTAL BIRDS</th>
+                  <th>AVG WEIGHT</th>
+                  <th>READY %</th>
+                  <th>CREATED</th>
+                  <th>NOTES</th>
+                  <th class="col-actions">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="savedReportsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
 
-      <section class="panel records-panel">
-        <div class="panel-heading records-heading">
-          <div><h2>Recent chicken records</h2><p>Individual tracking and measurement information</p></div>
-          <a class="panel-link" href="#">View all records <span>→</span></a>
+      <!-- VIEW: DEVICE STATUS (FULL CRUD) -->
+      <div class="view-section" id="view-devices">
+        <section class="panel">
+          <div class="panel-heading records-heading">
+            <div><h2>IoT &amp; Vision Hardware Devices</h2><p>Add, edit, ping, toggle Online/Offline/Maintenance, or remove devices</p></div>
+            <div class="panel-heading-actions">
+              <button type="button" class="button button-light" id="pingAllDevicesBtn">⌁ Ping All Devices</button>
+              <button type="button" class="button button-primary" id="addDeviceBtn">＋ Add Device</button>
+            </div>
+          </div>
+          <div class="device-cards-grid" id="devicesGrid"></div>
+        </section>
+      </div>
+
+      <!-- VIEW: SETTINGS (UPDATE + BACKUP/RESET) -->
+      <div class="view-section" id="view-settings">
+        <div class="settings-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Farm &amp; Harvest Defaults</h2><p>Active poultry house configuration and harvest thresholds</p></div></div>
+            <form id="settingsFarmForm" class="settings-form">
+              <label>Active Farm / House Name<input type="text" name="farmName" required></label>
+              <div class="modal-fields">
+                <label>House Code<input type="text" name="houseCode" required></label>
+                <label>Breed<input type="text" name="breed" required></label>
+              </div>
+              <div class="modal-fields">
+                <label>Target Weight (kg)<input type="number" name="targetWeight" step="0.01" min="0.1" required></label>
+                <label>Target Height (cm)<input type="number" name="targetHeight" step="0.1" min="5" required></label>
+              </div>
+              <label>House Capacity<input type="number" name="capacity" min="1" required></label>
+              <div class="settings-actions">
+                <button type="submit" class="button button-primary">Save Farm Settings</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Administrator Profile &amp; Simulation</h2><p>Customize display profile and AI preview behavior</p></div></div>
+            <form id="settingsProfileForm" class="settings-form">
+              <label>Admin Display Name<input type="text" name="adminName" required></label>
+              <div class="modal-fields">
+                <label>Role Title<input type="text" name="adminRole" required></label>
+                <label>Avatar Initials<input type="text" name="adminInitials" maxlength="3" required></label>
+              </div>
+              <label class="checkbox-row">
+                <input type="checkbox" name="autoSimulate">
+                <span>Enable live camera detection auto-pulse every 8 seconds</span>
+              </label>
+              <div class="settings-actions">
+                <button type="submit" class="button button-primary">Save Profile &amp; Preferences</button>
+              </div>
+            </form>
+
+            <div class="danger-zone">
+              <h3>Data Backup &amp; Storage</h3>
+              <p>All records, measurements, devices, batches, and settings persist in your browser's local storage.</p>
+              <div class="danger-actions">
+                <button type="button" class="button button-light" id="backupExportBtn">⇩ Export Backup JSON</button>
+                <label class="button button-light file-btn">⇧ Import Backup JSON<input type="file" id="backupImportInput" accept="application/json" hidden></label>
+                <button type="button" class="button button-light" id="resetDemoBtn">↺ Reset Demo Data</button>
+                <button type="button" class="button button-danger" id="clearAllDataBtn">🗑 Clear Farm Records</button>
+              </div>
+            </div>
+          </article>
         </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>TRACKING ID</th><th>WEIGHT</th><th>HEIGHT</th><th>LAST DETECTED</th><th>HARVEST STATUS</th><th></th></tr></thead>
-            <tbody>
-              <tr><td><span class="bird-avatar">🐔</span><strong>#CHK-024</strong></td><td>2.15 kg</td><td>29.4 cm</td><td>Today, 10:42 AM</td><td><span class="status ready">Ready for harvest</span></td><td class="row-more">•••</td></tr>
-              <tr><td><span class="bird-avatar">🐔</span><strong>#CHK-031</strong></td><td>1.92 kg</td><td>27.8 cm</td><td>Today, 10:41 AM</td><td><span class="status not-ready">Not ready</span></td><td class="row-more">•••</td></tr>
-              <tr><td><span class="bird-avatar">🐔</span><strong>#CHK-047</strong></td><td>2.08 kg</td><td>28.6 cm</td><td>Today, 10:39 AM</td><td><span class="status ready">Ready for harvest</span></td><td class="row-more">•••</td></tr>
-              <tr><td><span class="bird-avatar">🐔</span><strong>#CHK-052</strong></td><td>1.76 kg</td><td>26.9 cm</td><td>Today, 10:37 AM</td><td><span class="status not-ready">Not ready</span></td><td class="row-more">•••</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="table-note">Showing sample records for dashboard presentation <span>Prototype data · Not connected to live devices</span></div>
-      </section>
+      </div>
 
-      <footer class="footer"><span>© 2026 Smart Poultry Monitoring System</span><span>Powered by YOLOv8n · ByteTrack · Random Forest Regression</span></footer>
+      <footer class="footer">
+        <span>© 2026 Smart Poultry Monitoring System</span>
+        <span>Powered by YOLOv8n · ByteTrack · Random Forest Regression</span>
+      </footer>
     </main>
   </div>
+
+  <!-- Back to top button when scrolled -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll back to top" hidden>↑ Top</button>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- MODAL: CREATE / EDIT CHICKEN RECORD -->
+  <div class="modal-backdrop" id="recordModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="recordModalTitle">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">CHICKEN RECORD</p>
+          <h2 id="recordModalTitle">Add chicken record</h2>
+        </div>
+        <button type="button" class="modal-close" data-close="recordModal" aria-label="Close modal">×</button>
+      </div>
+      <form id="recordForm" class="modal-body">
+        <input type="hidden" name="recordId">
+        <div class="modal-fields">
+          <label>Tracking ID<input type="text" name="trackingId" placeholder="e.g. CHK-065" required></label>
+          <label>Breed<input type="text" name="breed" placeholder="Cobb 500" value="Cobb 500" required></label>
+        </div>
+        <div class="modal-fields">
+          <label>Weight (kg)<input type="number" name="weight" step="0.01" min="0.1" max="15" placeholder="2.05" required></label>
+          <label>Height (cm)<input type="number" name="height" step="0.1" min="5" max="80" placeholder="28.5" required></label>
+        </div>
+        <div class="modal-fields">
+          <label>Age (days)<input type="number" name="ageDays" min="1" max="365" value="35" required></label>
+          <label>Health Status
+            <select name="healthStatus">
+              <option value="Healthy">Healthy</option>
+              <option value="Monitor">Monitor</option>
+              <option value="Attention">Attention</option>
+            </select>
+          </label>
+        </div>
+        <label>Notes<input type="text" name="notes" placeholder="Optional observation or pen location"></label>
+        <div class="modal-checks">
+          <label class="checkbox-row"><input type="checkbox" name="detected" checked><span>Detected on camera feed</span></label>
+          <label class="checkbox-row"><input type="checkbox" name="harvested"><span>Already harvested</span></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="button button-light" data-close="recordModal">Cancel</button>
+          <button type="submit" class="button button-primary" id="recordSubmitBtn">Save record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VIEW CHICKEN DETAILS -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">CHICKEN PROFILE</p>
+          <h2 id="detailModalTitle">#CHK-024</h2>
+        </div>
+        <button type="button" class="modal-close" data-close="detailModal" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT HARVEST TARGETS -->
+  <div class="modal-backdrop" id="targetModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="targetModalTitle">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">HARVEST REQUIREMENTS</p>
+          <h2 id="targetModalTitle">Update target criteria</h2>
+        </div>
+        <button type="button" class="modal-close" data-close="targetModal" aria-label="Close modal">×</button>
+      </div>
+      <form id="targetForm" class="modal-body">
+        <div class="modal-fields">
+          <label>Minimum Weight (kg)<input type="number" name="targetWeight" step="0.01" min="0.1" required></label>
+          <label>Minimum Height (cm)<input type="number" name="targetHeight" step="0.1" min="5" required></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="button button-light" data-close="targetModal">Cancel</button>
+          <button type="submit" class="button button-primary">Apply targets</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE / EDIT FARM -->
+  <div class="modal-backdrop" id="farmModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="farmModalTitle">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">FARM / HOUSE</p>
+          <h2 id="farmModalTitle">Add poultry farm</h2>
+        </div>
+        <button type="button" class="modal-close" data-close="farmModal" aria-label="Close modal">×</button>
+      </div>
+      <form id="farmForm" class="modal-body">
+        <input type="hidden" name="farmId">
+        <label>Farm / House Name<input type="text" name="name" placeholder="e.g. East Grower House 03" required></label>
+        <div class="modal-fields">
+          <label>House Code<input type="text" name="houseCode" placeholder="House 03" required></label>
+          <label>Primary Breed<input type="text" name="breed" placeholder="Cobb 500" value="Cobb 500" required></label>
+        </div>
+        <div class="modal-fields">
+          <label>Capacity<input type="number" name="capacity" min="1" value="1500" required></label>
+          <label>Location<input type="text" name="location" placeholder="Sector B" value="Main Compound"></label>
+        </div>
+        <div class="modal-fields">
+          <label>Target Weight (kg)<input type="number" name="targetWeight" step="0.01" min="0.1" value="2.00" required></label>
+          <label>Target Height (cm)<input type="number" name="targetHeight" step="0.1" min="5" value="28.0" required></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="button button-light" data-close="farmModal">Cancel</button>
+          <button type="submit" class="button button-primary">Save farm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE / EDIT MEASUREMENT LOG -->
+  <div class="modal-backdrop" id="measurementModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="measurementModalTitle">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">MEASUREMENT LOG</p>
+          <h2 id="measurementModalTitle">Log weight &amp; height</h2>
+        </div>
+        <button type="button" class="modal-close" data-close="measurementModal" aria-label="Close modal">×</button>
+      </div>
+      <form id="measurementForm" class="modal-body">
+        <input type="hidden" name="measurementId">
+        <label>Chicken Tracking ID
+          <select name="chickenId" required></select>
+        </label>
+        <div class="modal-fields">
+          <label>Weight (kg)<input type="number" name="weight" step="0.01" min="0.1" max="15" required></label>
+          <label>Height (cm)<input type="number" name="height" step="0.1" min="5" max="80" required></label>
+        </div>
+        <div class="modal-fields">
+          <label>Source
+            <select name="source">
+              <option value="Load Cell + Camera">Load Cell + Camera</option>
+              <option value="Manual Scale">Manual Scale</option>
+              <option value="AI Estimate">AI Estimate</option>
+            </select>
+          </label>
+          <label>Date<input type="date" name="measuredDate" required></label>
+        </div>
+        <label>Notes<input type="text" name="notes" placeholder="Optional sensor check note"></label>
+        <div class="modal-actions">
+          <button type="button" class="button button-light" data-close="measurementModal">Cancel</button>
+          <button type="submit" class="button button-primary">Save measurement</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE / EDIT DEVICE -->
+  <div class="modal-backdrop" id="deviceModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="deviceModalTitle">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">HARDWARE DEVICE</p>
+          <h2 id="deviceModalTitle">Add device</h2>
+        </div>
+        <button type="button" class="modal-close" data-close="deviceModal" aria-label="Close modal">×</button>
+      </div>
+      <form id="deviceForm" class="modal-body">
+        <input type="hidden" name="deviceId">
+        <label>Device Name<input type="text" name="name" placeholder="e.g. Raspberry Pi Camera 02" required></label>
+        <div class="modal-fields">
+          <label>Category
+            <select name="type">
+              <option value="camera">Camera Module</option>
+              <option value="compute">Processing Unit</option>
+              <option value="sensor">Load Cell / Sensor</option>
+              <option value="iot">IoT Controller</option>
+            </select>
+          </label>
+          <label>Status
+            <select name="status">
+              <option value="Online">Online</option>
+              <option value="Offline">Offline</option>
+              <option value="Maintenance">Maintenance</option>
+            </select>
+          </label>
+        </div>
+        <label>Role / Description<input type="text" name="role" placeholder="e.g. Feeder Zone Camera · House 01" required></label>
+        <div class="modal-fields">
+          <label>IP / Port<input type="text" name="ipAddress" placeholder="192.168.1.45"></label>
+          <label>Firmware<input type="text" name="firmware" placeholder="v2.4.1"></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="button button-light" data-close="deviceModal">Cancel</button>
+          <button type="submit" class="button button-primary">Save device</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: HARVEST BATCH CREATE / EDIT -->
+  <div class="modal-backdrop" id="batchModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="batchModalTitle">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">HARVEST BATCH</p>
+          <h2 id="batchModalTitle">Record harvest batch</h2>
+        </div>
+        <button type="button" class="modal-close" data-close="batchModal" aria-label="Close modal">×</button>
+      </div>
+      <form id="batchForm" class="modal-body">
+        <input type="hidden" name="batchId">
+        <div class="modal-fields">
+          <label>Batch Code<input type="text" name="batchCode" placeholder="HRV-2026-01" required></label>
+          <label>Harvest Date<input type="date" name="harvestDate" required></label>
+        </div>
+        <div id="batchSelectedPreview" class="info-pill-box"></div>
+        <label>Buyer / Destination &amp; Notes<input type="text" name="notes" placeholder="e.g. Fresh Market Lot A"></label>
+        <div class="modal-actions">
+          <button type="button" class="button button-light" data-close="batchModal">Cancel</button>
+          <button type="submit" class="button button-primary">Save batch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SAVE / EDIT ANALYTICS REPORT -->
+  <div class="modal-backdrop" id="reportModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">ANALYTICS REPORT</p>
+          <h2 id="reportModalTitle">Save report snapshot</h2>
+        </div>
+        <button type="button" class="modal-close" data-close="reportModal" aria-label="Close modal">×</button>
+      </div>
+      <form id="reportForm" class="modal-body">
+        <input type="hidden" name="reportId">
+        <label>Report Title<input type="text" name="title" placeholder="Weekly Broiler Growth Summary" required></label>
+        <label>Notes / Findings<input type="text" name="notes" placeholder="e.g. Average weight climbed 6.2% over 7 days"></label>
+        <div class="modal-actions">
+          <button type="button" class="button button-light" data-close="reportModal">Cancel</button>
+          <button type="submit" class="button button-primary">Save snapshot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE ALERT / NOTIFICATION -->
+  <div class="modal-backdrop" id="alertModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">NOTIFICATION CENTER</p>
+          <h2 id="alertModalTitle">Create farm reminder / alert</h2>
+        </div>
+        <button type="button" class="modal-close" data-close="alertModal" aria-label="Close modal">×</button>
+      </div>
+      <form id="alertForm" class="modal-body">
+        <div class="modal-fields">
+          <label>Title<input type="text" name="title" placeholder="Feed refill check" required></label>
+          <label>Severity
+            <select name="type">
+              <option value="info">Info</option>
+              <option value="success">Success</option>
+              <option value="warning">Warning</option>
+            </select>
+          </label>
+        </div>
+        <label>Message<input type="text" name="message" placeholder="Inspect House 01 feeder tray & water pressure" required></label>
+        <div class="modal-actions">
+          <button type="button" class="button button-light" data-close="alertModal">Cancel</button>
+          <button type="submit" class="button button-primary">Create alert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: USER GUIDE -->
+  <div class="modal-backdrop" id="guideModal" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">SYSTEM HELP</p>
+          <h2 id="guideModalTitle">Smart Poultry User Guide</h2>
+        </div>
+        <button type="button" class="modal-close" data-close="guideModal" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body guide-body">
+        <div class="guide-item">
+          <strong>1. Full CRUD Management</strong>
+          <p>Create, inspect, edit, and delete Chicken Records, Weight &amp; Height Logs, IoT Devices, Harvest Batches, Saved Reports, Farms/Houses, and Alerts. All changes save automatically to local browser storage.</p>
+        </div>
+        <div class="guide-item">
+          <strong>2. Live Camera &amp; Bounding Box Inspection</strong>
+          <p>Toggle live simulation, adjust the AI confidence threshold slider, run instant detection scans, or click any green bounding box (<code>ID: 024</code>) to open or edit that bird's record.</p>
+        </div>
+        <div class="guide-item">
+          <strong>3. Harvest Targets &amp; Batch Recording</strong>
+          <p>Click <strong>Edit</strong> in Harvest Requirements to adjust minimum weight (kg) and height (cm). Readiness counts, the donut chart, and every status badge recalculate instantly.</p>
+        </div>
+        <div class="guide-item">
+          <strong>4. Scrollbars &amp; Table Navigation</strong>
+          <p>The sidebar, main workspace, tables, notifications list, and modal forms all feature dedicated scrollbars with sticky table headers for large datasets.</p>
+        </div>
+        <div class="guide-item">
+          <strong>5. Keyboard Shortcuts</strong>
+          <p><code>N</code> opens Add Chicken Record · <code>/</code> focuses search · <code>Esc</code> closes open modals and menus.</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="button button-primary" data-close="guideModal">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMATION DIALOG -->
+  <div class="modal-backdrop" id="confirmModal" aria-hidden="true">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+      <div class="modal-heading">
+        <div>
+          <p class="eyebrow">CONFIRM ACTION</p>
+          <h2 id="confirmModalTitle">Are you sure?</h2>
+        </div>
+        <button type="button" class="modal-close" data-close="confirmModal" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" class="confirm-msg"></p>
+        <div class="modal-actions">
+          <button type="button" class="button button-light" data-close="confirmModal">Cancel</button>
+          <button type="button" class="button button-danger" id="confirmActionBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW CONTEXT MENU -->
+  <div class="popover-menu context-menu row-context-menu" id="rowContextMenu" aria-hidden="true">
+    <button type="button" class="menu-item" data-row-action="view">View full details</button>
+    <button type="button" class="menu-item" data-row-action="edit">Edit record</button>
+    <button type="button" class="menu-item" data-row-action="measure">Log weight &amp; height</button>
+    <button type="button" class="menu-item" data-row-action="toggle-detect">Toggle camera detected</button>
+    <button type="button" class="menu-item" data-row-action="toggle-harvest">Toggle harvested</button>
+    <button type="button" class="menu-item danger" data-row-action="delete">Delete record</button>
+  </div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
